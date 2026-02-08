@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h2>Мәтіннің эмоционалдық күйін дәл және тез талдаңыз</h2>
+        <p>Қазақша және орысша мәтіндерді көпкластық эмоция модель арқылы бағалап, кәсіби визуалмен көрсетеміз.</p>
+    </div>
+    <div class="hero-card">
+        <div class="card">
+            <div class="card-header">
+                <h3>Эмоция талдауы</h3>
+                <div class="language-select">
+                    <label for="langSelect">Тіл</label>
+                    <select id="langSelect">
+                        <option value="auto">AUTO</option>
+                        <option value="kz">Қазақша</option>
+                        <option value="ru">Орысша</option>
+                    </select>
+                </div>
+            </div>
+            <textarea id="inputText" rows="10" placeholder="Мәтініңізді осы жерге жазыңыз немесе қойыңыз..."></textarea>
+            <div class="counter-row">
+                <span id="charCount">0 символ</span>
+                <span id="wordCount">0 сөз</span>
+            </div>
+            <div class="action-row">
+                <button class="btn primary" id="analyzeBtn">Талдау</button>
+                <button class="btn ghost" id="clearBtn">Тазалау</button>
+                <button class="btn ghost" id="demoBtn">Демо мәтін</button>
+            </div>
+            <div class="loading" id="loadingState">
+                <div class="spinner"></div>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p>Мәтін талдануда, күте тұрыңыз...</p>
+            </div>
+            <div class="error" id="errorBox"></div>
+        </div>
+    </div>
+</section>
+
+<section class="results" id="resultsSection">
+    <div class="section-header">
+        <h3>Нәтижелер</h3>
+        <p>Жаңа талдау нәтижесі бірден көрсетіледі.</p>
+    </div>
+    <div class="grid">
+        <div class="card main-emotion">
+            <h4>Негізгі эмоция</h4>
+            <div class="emotion-display">
+                <span class="emoji" id="mainEmoji">😊</span>
+                <div>
+                    <h2 id="mainLabel">Бейтарап</h2>
+                    <p id="mainPercent">0%</p>
+                </div>
+            </div>
+            <div class="confidence">
+                <span>Confidence</span>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+                <span id="confidenceValue">0%</span>
+            </div>
+        </div>
+        <div class="card top-emotions">
+            <h4>Top-5 эмоция</h4>
+            <ul id="topList"></ul>
+        </div>
+        <div class="card chart-card">
+            <h4>Эмоциялар диаграммасы</h4>
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="card chart-card">
+            <h4>Эмоция үлестері</h4>
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+    <div class="card explanation">
+        <h4>Қысқаша түсіндірме</h4>
+        <p id="explanationText">Бұл нәтиже мәтіндегі контекст пен сөздер негізінде есептелді.</p>
+        <div class="action-row export-row">
+            <button class="btn ghost" id="copyBtn">Көшіру</button>
+            <button class="btn ghost" id="exportPngBtn">PNG экспорт</button>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="card sentence-card">
+            <h4>Сөйлемдік талдау</h4>
+            <div id="sentenceList"></div>
+        </div>
+        <div class="card feedback-card">
+            <h4>Кері байланыс</h4>
+            <p>Нәтиже дұрыс па?</p>
+            <div class="feedback-actions">
+                <button class="btn ghost" data-feedback="up">👍 Иә</button>
+                <button class="btn ghost" data-feedback="down">👎 Жоқ</button>
+            </div>
+            <p class="feedback-note" id="feedbackNote">Кері байланыс модельді жақсартуға көмектеседі.</p>
+        </div>
+    </div>
+</section>
+
+<section class="history-preview">
+    <div class="section-header">
+        <h3>Соңғы талдаулар</h3>
+        <a href="/history/" class="link">Толық тарих →</a>
+    </div>
+    <div class="history-list" id="historyList"></div>
+</section>
+
+<section class="model-info card">
+    <h3>Модель туралы</h3>
+    <ul>
+        <li><strong>Модель атауы:</strong> Transformer-based Emotion Classifier (demo).</li>
+        <li><strong>Эмоциялар:</strong> Қуаныш, Қайғы, Ашу, Қорқыныш, Таңдану, Бейтарап.</li>
+        <li><strong>Шектеулері:</strong> Сарказм, сленг, аралас тіл және күрделі контекст қате нәтиже беруі мүмкін.</li>
+    </ul>
+</section>
+
+<section class="privacy card">
+    <h3>Құпиялылық</h3>
+    <p>Мәтін серверде сақталмайды, талдау нәтижелері тек сіздің браузеріңізде уақытша көрсетіледі.</p>
+</section>
+{% endblock %}
