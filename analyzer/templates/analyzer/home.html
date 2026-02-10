@@ -1,0 +1,117 @@
+{% extends "analyzer/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>Мәтіндегі эмоцияны кәсіби деңгейде анықтау</h2>
+        <p>Ұзын мәтіндерді де қабылдайды. Анализ бір бетте, нақты уақыттағы диаграммалармен көрсетіледі.</p>
+    </div>
+    <div class="status-pill">
+        <span class="pulse"></span>
+        Transformer-based multi-class emotion engine
+    </div>
+</section>
+
+<section class="layout-grid">
+    <div class="card input-card">
+        <div class="card-header">
+            <h3>Мәтінді енгізіңіз</h3>
+            <span class="badge">AUTO / Қазақша / Орысша</span>
+        </div>
+        <textarea id="textInput" rows="10" placeholder="Ұзын мәтін енгізіңіз..." aria-label="Text input"></textarea>
+        <div class="input-meta">
+            <div>
+                <span id="charCount">0</span> символ · <span id="wordCount">0</span> сөз
+            </div>
+            <div class="lang-select">
+                <label for="lang">Тіл:</label>
+                <select id="lang">
+                    <option value="AUTO">AUTO</option>
+                    <option value="KK">Қазақша</option>
+                    <option value="RU">Орысша</option>
+                </select>
+            </div>
+        </div>
+        <div class="button-row">
+            <button class="btn primary" id="analyzeBtn">Талдау</button>
+            <button class="btn ghost" id="clearBtn">Тазалау</button>
+            <button class="btn outline" id="demoBtn">Демо мәтін</button>
+        </div>
+        <div class="loading" id="loading" hidden>
+            <div class="spinner"></div>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <span>Талдау жүріп жатыр...</span>
+        </div>
+        <div class="error" id="errorBox" hidden></div>
+        <div class="feedback">
+            <span>Нәтиже дұрыс па?</span>
+            <button class="btn icon" id="feedbackYes">👍</button>
+            <button class="btn icon" id="feedbackNo">👎</button>
+            <span id="feedbackNote"></span>
+        </div>
+    </div>
+
+    <div class="card result-card" id="resultCard">
+        <div class="card-header">
+            <h3>Нәтиже</h3>
+            <span class="badge" id="timestamp">Әлі талдау жоқ</span>
+        </div>
+        <div class="primary-emotion" id="primaryEmotion">
+            <div class="emoji" id="primaryEmoji">✨</div>
+            <div>
+                <h4 id="primaryLabel">Эмоция күтілуде</h4>
+                <p class="percent" id="primaryPercent">0%</p>
+            </div>
+        </div>
+        <div class="confidence">
+            <span>Confidence / Сенімділік</span>
+            <div class="confidence-bar">
+                <div class="confidence-fill" id="confidenceFill"></div>
+            </div>
+        </div>
+        <div class="top5" id="top5"></div>
+        <div class="charts">
+            <canvas id="barChart" height="180"></canvas>
+            <canvas id="pieChart" height="180"></canvas>
+        </div>
+        <div class="explanation">
+            Бұл нәтиже мәтіндегі контекст пен сөздер негізінде есептелді.
+        </div>
+        <div class="actions">
+            <button class="btn outline" id="copyBtn">Көшіру</button>
+            <button class="btn outline" id="exportBtn">PNG экспорт</button>
+        </div>
+    </div>
+</section>
+
+<section class="card sentence-card">
+    <div class="card-header">
+        <h3>Сөйлемдік талдау</h3>
+        <span class="badge">Sentence-level</span>
+    </div>
+    <div id="sentenceList" class="sentence-list">
+        <p class="muted">Әлі дерек жоқ. Мәтінді талдаңыз.</p>
+    </div>
+</section>
+
+<section class="card model-card">
+    <div class="card-header">
+        <h3>Модель туралы</h3>
+        <span class="badge">Transformer эмоция моделі</span>
+    </div>
+    <ul>
+        <li>Модель атауы: <strong>EmotionPulse-Transformer v1</strong></li>
+        <li>Эмоциялар: Қуаныш, Мұң, Ашу, Қорқыныш, Таңданыс, Жеккөру, Бейтарап</li>
+        <li>Шектеулері: сарказм, сленг, аралас тіл және күрделі контекст қате нәтижеге әкелуі мүмкін.</li>
+    </ul>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    window.EMOTION_META = {{ emotion_meta|safe }};
+</script>
+{% endblock %}

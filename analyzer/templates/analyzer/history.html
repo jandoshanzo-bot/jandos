@@ -1,0 +1,32 @@
+{% extends "analyzer/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="card history-card">
+    <div class="card-header">
+        <h3>Соңғы талдаулар</h3>
+        <span class="badge">Last 20</span>
+    </div>
+    {% if entries %}
+        <div class="history-list">
+            {% for entry in entries %}
+                <div class="history-item">
+                    <div class="history-meta">
+                        <span class="emoji">{{ emotion_meta[entry.primary_emotion].emoji }}</span>
+                        <div>
+                            <strong>{{ emotion_meta[entry.primary_emotion].label }}</strong>
+                            <p>{{ entry.created_at|date:"Y-m-d H:i" }} · {{ entry.language }}</p>
+                        </div>
+                    </div>
+                    <p class="excerpt">{{ entry.text_excerpt }}</p>
+                    <div class="confidence-inline">
+                        Сенімділік: {{ entry.confidence|floatformat:2 }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Тарих әзірге бос.</p>
+    {% endif %}
+</section>
+{% endblock %}
