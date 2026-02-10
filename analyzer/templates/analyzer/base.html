@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emotion Pulse AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'analyzer/css/styles.css' %}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="page">
+        <header class="navbar">
+            <div class="brand">
+                <span class="logo">💠</span>
+                <div>
+                    <h1>Emotion Pulse AI</h1>
+                    <p>Қазақша және орысша эмоция талдауы</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="/">Басты бет</a>
+                <a href="/history/">Тарих</a>
+                <a href="/about/">Модель туралы</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌓</button>
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="footer">
+            <div>
+                <strong>Құпиялылық:</strong> мәтіндер тек талдау үшін қолданылады және тұрақты сақталмайды (тек соңғы 20 талдау қысқа үзінді ретінде журналға түседі).
+            </div>
+            <span>Emotion Pulse AI · 2024</span>
+        </footer>
+    </div>
+    <script src="{% static 'analyzer/js/app.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
